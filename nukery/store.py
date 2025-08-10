@@ -11,11 +11,11 @@ class SessionStore(object):
     __default__ = "__default__"
     __sessions = {__default__: defaultdict(list)}
     __variable = {__default__: {}}
-    _current_session = __default__
+    _current_session: str = __default__
     __stack = {__default__: defaultdict(list)}
 
-    def __init__(self, session):
-        self.session = session
+    def __init__(self, session: str):
+        self.session: str = session
         if self.session not in self.__sessions.keys():
             self.__class__.__sessions[self.session] = defaultdict(list)
             self.__class__.__variable[self.session] = {}
