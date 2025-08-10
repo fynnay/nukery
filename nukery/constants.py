@@ -3,6 +3,7 @@ from typing import (
     Tuple,
     Dict,
     Sequence,
+    TypeVar,
 )
 
 # if anything missing add here,
@@ -190,3 +191,5 @@ NODE_SCRIPT_FORMAT: str = """{0} {{
 }}"""
 
 CLONE_KNOBS: Sequence[str] = ("xpos", "ypos", "selected")
+
+KNOB_TYPE = TypeVar("KNOB_TYPE", Tuple[str, str, str], False)  # name, id, value
