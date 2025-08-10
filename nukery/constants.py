@@ -1,8 +1,13 @@
 """contents"""
+from typing import (
+    Tuple,
+    Dict,
+    Sequence,
+)
 
 # if anything missing add here,
 # (Class, minimumInputs, maximumInputs, has maskChannelInput knob)
-NODE_DEFAULT_INPUTS = {
+NODE_DEFAULT_INPUTS: Dict[str, Tuple[int, int, bool]] = {
     'AddSTMap': (1, 1, False),
     'AppendClip': (1, 10000, False),
     'AudioRead': (0, 0, False),
@@ -180,8 +185,8 @@ NODE_DEFAULT_INPUTS = {
     'remove32p': (1, 1, False)
 }
 
-NODE_SCRIPT_FORMAT = """{0} {{
+NODE_SCRIPT_FORMAT: str = """{0} {{
  {1}
 }}"""
 
-CLONE_KNOBS = ("xpos", "ypos", "selected")
+CLONE_KNOBS: Sequence[str] = ("xpos", "ypos", "selected")
