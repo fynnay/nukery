@@ -1,6 +1,14 @@
 import re
 import os.path
 from collections import OrderedDict
+from typing import (
+    Generator,
+    Dict,
+    Tuple,
+    List,
+    Union
+)
+from nukery.constants import KNOB_TYPE
 
 
 class NukeScriptParser:
@@ -10,7 +18,7 @@ class NukeScriptParser:
     user_knob_pattern = r"\{([\d]+)\s([\w]+)(?:[^\}]*\})"
     node_pattern = r"(?:\s*((?:clone[\s\$\w\|]+)|(?:\b\w+)|(?:[\w\.]+)))(?:\s*\{\n((?:\s*(?:[\w\.\"]+\s)(?:\{{1}[^{}]+\}{1})?(?:.*\n?)+?)+)(?:\s*\}\n*))|((?:\b(?:set|push|add_layer|^version))\s*(?:(?:.*)+?)|(?:end_group))"
 
-    def __init__(self, input_string):
+    def __init__(self, input_string: str):
         if os.path.isfile(input_string):
             self.__result = list(self.from_file(input_string))
         elif isinstance(input_string, str):
@@ -19,7 +27,7 @@ class NukeScriptParser:
             raise Exception("input_string should be either .nk file or string")
 
     @classmethod
-    def parse_nuke_script(cls, script_text):
+    def parse_nuke_script(cls, script_text: str) -> Generator[Dict[str, any], None, None]:
         """ Parse nuke script text, with regext pattern parses script text as nodes matches and
         then from node match it will try to match knobs and values.
 
@@ -80,7 +88,17 @@ class NukeScriptParser:
             }
 
     @classmethod
-    def parse_knob_script(cls, node_content):
+    def parse_knob_script(cls, node_content: str) -> Tuple[List[KNOB_TYPE], List[KNOB_TYPE], Union[str, int]]:
+        """
+        Returns knobs and inputs in the given node
+
+        Args:
+            node_content: Knobs on the given node
+
+        Returns:
+            A Tuple of (knobs, user_knobs, inputs)
+
+        """
         knobs = []
         inputs = ""
         user_knobs = []
@@ -119,11 +137,11 @@ class NukeScriptParser:
         return knobs, user_knobs, inputs
 
     @classmethod
-    def from_text(cls, text):
+    def from_text(cls, text: str):
         return cls.parse_nuke_script(text)
 
     @classmethod
-    def from_file(cls, file_path):
+    def from_file(cls, file_path: str):
         if not os.path.exists(file_path):
             raise Exception("file {}  not found".format(file_path))
 
