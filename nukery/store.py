@@ -7,8 +7,10 @@ from nukery.constants import NODE_DEFAULT_INPUTS, NODE_SCRIPT_FORMAT, CLONE_KNOB
 
 
 class SessionStore(object):
-    """"""
-    __default__ = "__default__"
+    """
+    Holds information about the current session and the nodes in it
+    """
+    __default__: str = "__default__"
     __sessions = {__default__: defaultdict(list)}
     __variable = {__default__: {}}
     _current_session: str = __default__
