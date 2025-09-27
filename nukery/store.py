@@ -24,11 +24,11 @@ class SessionStore(object):
             self.__class__.__stack[self.session] = defaultdict(list)
 
     @classmethod
-    def append(cls, item):
+    def append(cls, item: "NodeStore"):
         cls.get_current()[item.parent].append(item)
 
     @classmethod
-    def remove(cls, item):
+    def remove(cls, item: "NodeStore"):
         cls.get_current()[item.parent].remove(item)
         if item in cls.get_current_stack()[item.parent]:
             cls.get_current_stack()[item.parent].remove(item)

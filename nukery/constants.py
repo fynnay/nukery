@@ -193,3 +193,5 @@ NODE_SCRIPT_FORMAT: str = """{0} {{
 CLONE_KNOBS: Sequence[str] = ("xpos", "ypos", "selected")
 
 KNOB_TYPE = TypeVar("KNOB_TYPE", Tuple[str, str, str], False)  # name, id, value
+NODE_TYPE = TypeVar("NODE_TYPE", Dict[str, any], False)
+STACK_TYPE = TypeVar("STACK_TYPE", Dict[str, ])
